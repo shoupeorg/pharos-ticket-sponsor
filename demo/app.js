@@ -276,6 +276,16 @@ async function loadConfig() {
   }
 }
 
+document.querySelectorAll('[data-copy]').forEach((b) => b.addEventListener('click', async () => {
+  try {
+    await navigator.clipboard.writeText(b.dataset.copy);
+    b.textContent = 'COPIED';
+  } catch {
+    b.textContent = 'SELECT';
+  }
+  setTimeout(() => (b.textContent = 'COPY'), 1500);
+}));
+
 $('#newWallet').addEventListener('click', newWallet);
 $('#getVoucher').addEventListener('click', () => requestVoucher().catch((e) => verdictBlock({ cmd: 'issue_voucher', ok: false, title: 'ERROR', body: esc(e.message) })));
 $('#send').addEventListener('click', send);

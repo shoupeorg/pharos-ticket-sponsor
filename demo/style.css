@@ -32,3 +32,17 @@
 .compare b{background:#eef0ff;color:var(--blue)}
 .compare span:first-child{font-family:Tahoma,Arial,sans-serif;font-size:10px;color:#333}
 @media(max-width:700px){.compare>div{grid-template-columns:1fr}}
+
+.demo-strip{background:#000;color:#fff;font-family:Tahoma,Arial,sans-serif;font-size:11px;padding:9px 18px;line-height:1.5}
+.demo-strip b{color:#fff;background:var(--blue);padding:2px 7px;margin-right:8px;font-family:"Courier New",monospace;letter-spacing:.5px}
+.demo-strip a{color:#fff}
+.install{border:3px solid #000;margin:0 0 8px;box-shadow:8px 8px 0 var(--blue)}
+.install-head{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;background:var(--blue);color:#fff;padding:12px 18px;font-weight:bold;font-size:13px;letter-spacing:1px}
+.install-body{padding:20px 22px 24px;background:#fff}
+.install-label{font-size:10px;font-weight:bold;letter-spacing:1.2px;margin:6px 0 8px;color:#333}
+.cmd{display:flex;align-items:stretch;border:2px solid #000;margin-bottom:16px;background:#080808}
+.cmd code{flex:1;color:#fff;font-size:clamp(12px,1.5vw,17px);font-weight:bold;padding:14px 16px;overflow-x:auto;white-space:nowrap}
+.cmd button{border:0;border-left:2px solid #000;background:var(--blue);color:#fff;font-family:"Courier New",monospace;font-weight:bold;font-size:12px;padding:0 18px;cursor:pointer;letter-spacing:1px}
+.cmd button:active{background:#000}
+.snippet{margin:6px 0 0;background:#f0f1ff;border:1px solid var(--blue);padding:14px 16px;font-size:12px;line-height:1.7;overflow-x:auto;color:#000}
+.snippet .c{color:var(--blue)}

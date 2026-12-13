@@ -73,10 +73,32 @@ sdk/client.js                   SponsoredClient: preflight + send for any sponso
 sdk/tx0x53.js                   0x53 envelope encoder (adapted from the challenge starter kit)
 issuer/issuer.js                VoucherIssuer: eligibility hook, serial bookkeeping, signing
 issuer/server.js                minimal HTTP issuer service
+bin/pharos-voucher.js           CLI: status, preview, decode
 scripts/                        deploy, keeper, status and verification scripts
 demo/                           browser demo (GitHub Pages)
 evidence/                       on-chain evidence written by the verification scripts
 ```
+
+## Install in one line
+
+```bash
+npm install github:shoupeorg/pharos-voucher-sponsor
+```
+
+```js
+import { SponsoredClient } from 'pharos-voucher-sponsor';          // frontend / agent
+import { VoucherIssuer } from 'pharos-voucher-sponsor/issuer';     // backend
+```
+
+### CLI, no install
+
+```bash
+npx github:shoupeorg/pharos-voucher-sponsor status <sponsor>     # config, ceiling, vault health
+npx github:shoupeorg/pharos-voucher-sponsor preview --sponsor <addr> --from <addr> --to <addr> --data <hex> --payer-data <hex>
+npx github:shoupeorg/pharos-voucher-sponsor decode <payerData> --sponsor <addr>
+```
+
+`preview` prints the sponsor's live decision for the exact transaction and whether the target call would revert, and exits non-zero if it should not be sent, so it fits CI and shell scripts.
 
 ## Quick start
 

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Pharos Voucher Sponsor · Gasless Demo</title>
+<title>Pharos Voucher Sponsor · Live Demo</title>
 <meta name="description" content="A zero-balance wallet gets a signed voucher and transacts gaslessly on Pharos Atlantic. Every check runs live against the deployed sponsor.">
 <link rel="stylesheet" href="style.css">
 <link rel="icon" href="pharos-logo.png">
@@ -17,8 +17,9 @@
   </header>
 
   <section class="app-window" aria-label="Voucher sponsor demo">
-    <div class="titlebar"><span class="titlebar-name"><span class="app-icon" aria-hidden="true">▤</span> VOUCHER SPONSOR.EXE</span><span class="window-chrome" aria-hidden="true"><i>_</i><i>□</i><i>×</i></span></div>
-    <div class="menubar"><span>Gasless onboarding</span><span>LIVE ON-CHAIN CHECKS</span><span class="menu-right">TESTNET</span></div>
+    <div class="titlebar"><span class="titlebar-name"><span class="app-icon" aria-hidden="true">▤</span> VOUCHER SPONSOR.EXE · LIVE DEMO</span><span class="window-chrome" aria-hidden="true"><i>_</i><i>□</i><i>×</i></span></div>
+    <div class="menubar"><span>Live demo</span><span>LIVE ON-CHAIN CHECKS</span><span class="menu-right">TESTNET</span></div>
+    <div class="demo-strip"><b>■ LIVE DEMO</b> This page runs the open-source VoucherSponsor SDK against the deployed contract on Pharos Atlantic. Every result is real. <a href="https://github.com/shoupeorg/pharos-voucher-sponsor" target="_blank" rel="noreferrer">Source code ↗</a></div>
 
     <div class="window-body">
       <section class="intro">
@@ -27,6 +28,25 @@
         <p>A brand-new wallet with zero PROS gets a signed voucher from the app and can transact without holding gas. Every decision below is read live from the deployed <a href="https://atlantic.pharosscan.xyz/address/0x79c557ecce298219dA251631DA34175D047a7Be6" target="_blank" rel="noreferrer">VoucherSponsor contract ↗</a>.</p>
       </section>
 
+
+      <section class="install">
+        <div class="install-head"><span>FOR DEVELOPERS · ADD IT IN ONE LINE</span><span>OPEN SOURCE · APACHE-2.0</span></div>
+        <div class="install-body">
+          <p class="install-label">INSTALL THE SDK + ISSUER</p>
+          <div class="cmd"><code>npm install github:shoupeorg/pharos-voucher-sponsor</code><button type="button" data-copy="npm install github:shoupeorg/pharos-voucher-sponsor">COPY</button></div>
+          <p class="install-label">OR CHECK ANY SPONSOR FROM THE TERMINAL, NO INSTALL</p>
+          <div class="cmd"><code>npx github:shoupeorg/pharos-voucher-sponsor status 0x20FA64e11bf86812687298d823cB7cfB095FF68e</code><button type="button" data-copy="npx github:shoupeorg/pharos-voucher-sponsor status 0x20FA64e11bf86812687298d823cB7cfB095FF68e">COPY</button></div>
+          <pre class="snippet"><span class="c">// backend: decide who gets gas, sign a voucher</span>
+import { VoucherIssuer } from 'pharos-voucher-sponsor/issuer';
+const { payerData } = await issuer.issue(user, { session });
+
+<span class="c">// frontend: send gasless, never broadcasts a declined or reverting tx</span>
+import { SponsoredClient } from 'pharos-voucher-sponsor';
+await new SponsoredClient({ sponsor }).send(wallet, { to, data, payerData });</pre>
+        </div>
+      </section>
+
+      <p class="kicker" style="margin:26px 0 10px">TRY THE LIVE DEMO ↓</p>
       <div class="grid2">
         <fieldset class="reader">
           <legend>01 · YOUR WALLET</legend>
