@@ -1,0 +1,163 @@
+{
+  "kind": "VoucherSponsor on-chain policy boundaries (direct self-paid willPay calls)",
+  "network": {
+    "chainId": "688689",
+    "rpc": "atlantic.dplabs-internal.com"
+  },
+  "sponsor": "0x20FA64e11bf86812687298d823cB7cfB095FF68e",
+  "issuer": "0x8A84b2Baf42FAE718f48e02A6FC4BD367340ED94",
+  "epoch": 1,
+  "serial": 372,
+  "broadcast": true,
+  "generatedAt": "2026-12-13T00:04:29.225Z",
+  "steps": [
+    {
+      "step": "A uses its own valid voucher (approved, serial claimed)",
+      "sender": "0xC4f49cdB33619FfaBA2142785C2314eF2A95c622",
+      "expectedDecision": "Approved",
+      "preview": {
+        "block": 34528626,
+        "decision": "Approved",
+        "reserveWei": "120000000000000"
+      },
+      "serialBefore": {
+        "block": 34528626,
+        "holder": "0x0000000000000000000000000000000000000000",
+        "spentWei": "0"
+      },
+      "tx": {
+        "hash": "0x289a6ce9962145779636c59ac79a75da07ec7f70074f5d5c5c429cf53ddaeaa5",
+        "block": 34528630,
+        "status": 1,
+        "explorer": "https://atlantic.pharosscan.xyz/tx/0x289a6ce9962145779636c59ac79a75da07ec7f70074f5d5c5c429cf53ddaeaa5",
+        "voucherChargedLogs": [
+          {
+            "sender": "0xC4f49cdB33619FfaBA2142785C2314eF2A95c622",
+            "epoch": 1,
+            "serial": 372,
+            "reservedWei": "120000000000000",
+            "spentWei": "120000000000000"
+          }
+        ]
+      },
+      "serialAfter": {
+        "block": 34528630,
+        "holder": "0xC4f49cdB33619FfaBA2142785C2314eF2A95c622",
+        "spentWei": "120000000000000"
+      },
+      "policyApproved": true
+    },
+    {
+      "step": "C replays A's voucher bytes (identity isolation)",
+      "sender": "0x9d1dFe9D7E150dB7b011e9ad5d4f13318C287247",
+      "expectedDecision": "VoucherForOtherSender",
+      "preview": {
+        "block": 34528636,
+        "decision": "VoucherForOtherSender",
+        "reserveWei": "0"
+      },
+      "serialBefore": {
+        "block": 34528636,
+        "holder": "0xC4f49cdB33619FfaBA2142785C2314eF2A95c622",
+        "spentWei": "120000000000000"
+      },
+      "tx": {
+        "hash": "0x3a5477107fef5a54bab6a169594c7471c0098d75206a221c34b91ced4daba01b",
+        "block": 34528640,
+        "status": 1,
+        "explorer": "https://atlantic.pharosscan.xyz/tx/0x3a5477107fef5a54bab6a169594c7471c0098d75206a221c34b91ced4daba01b",
+        "voucherChargedLogs": []
+      },
+      "serialAfter": {
+        "block": 34528640,
+        "holder": "0xC4f49cdB33619FfaBA2142785C2314eF2A95c622",
+        "spentWei": "120000000000000"
+      },
+      "policyApproved": false
+    },
+    {
+      "step": "C presents a voucher signed by an unknown key (forgery)",
+      "sender": "0x9d1dFe9D7E150dB7b011e9ad5d4f13318C287247",
+      "expectedDecision": "BadSignature",
+      "preview": {
+        "block": 34528645,
+        "decision": "BadSignature",
+        "reserveWei": "0"
+      },
+      "serialBefore": {
+        "block": 34528645,
+        "holder": "0xC4f49cdB33619FfaBA2142785C2314eF2A95c622",
+        "spentWei": "120000000000000"
+      },
+      "tx": {
+        "hash": "0x2e4afc6662ec3f64131d18d3a0bbdcadef56b7c1cfe3f69479950d8dbc7a0604",
+        "block": 34528649,
+        "status": 1,
+        "explorer": "https://atlantic.pharosscan.xyz/tx/0x2e4afc6662ec3f64131d18d3a0bbdcadef56b7c1cfe3f69479950d8dbc7a0604",
+        "voucherChargedLogs": []
+      },
+      "serialAfter": {
+        "block": 34528649,
+        "holder": "0xC4f49cdB33619FfaBA2142785C2314eF2A95c622",
+        "spentWei": "120000000000000"
+      },
+      "policyApproved": false
+    },
+    {
+      "step": "C holds a genuine voucher for the serial A already owns (serial isolation)",
+      "sender": "0x9d1dFe9D7E150dB7b011e9ad5d4f13318C287247",
+      "expectedDecision": "SerialTaken",
+      "preview": {
+        "block": 34528655,
+        "decision": "SerialTaken",
+        "reserveWei": "0"
+      },
+      "serialBefore": {
+        "block": 34528655,
+        "holder": "0xC4f49cdB33619FfaBA2142785C2314eF2A95c622",
+        "spentWei": "120000000000000"
+      },
+      "tx": {
+        "hash": "0xf01746111a04fdb4d81546b8b195583c73835579f53070ed26907b21cdc12c80",
+        "block": 34528659,
+        "status": 1,
+        "explorer": "https://atlantic.pharosscan.xyz/tx/0xf01746111a04fdb4d81546b8b195583c73835579f53070ed26907b21cdc12c80",
+        "voucherChargedLogs": []
+      },
+      "serialAfter": {
+        "block": 34528659,
+        "holder": "0xC4f49cdB33619FfaBA2142785C2314eF2A95c622",
+        "spentWei": "120000000000000"
+      },
+      "policyApproved": false
+    },
+    {
+      "step": "C asks for a budget above the on-chain cap, even with a genuine signature",
+      "sender": "0x9d1dFe9D7E150dB7b011e9ad5d4f13318C287247",
+      "expectedDecision": "BudgetAboveCap",
+      "preview": {
+        "block": 34528665,
+        "decision": "BudgetAboveCap",
+        "reserveWei": "0"
+      },
+      "serialBefore": {
+        "block": 34528665,
+        "holder": "0xC4f49cdB33619FfaBA2142785C2314eF2A95c622",
+        "spentWei": "120000000000000"
+      },
+      "tx": {
+        "hash": "0x337d5a6184abc24149423f31405b80382091a6e9c9e18b04735c26d64d7a75e4",
+        "block": 34528669,
+        "status": 1,
+        "explorer": "https://atlantic.pharosscan.xyz/tx/0x337d5a6184abc24149423f31405b80382091a6e9c9e18b04735c26d64d7a75e4",
+        "voucherChargedLogs": []
+      },
+      "serialAfter": {
+        "block": 34528669,
+        "holder": "0xC4f49cdB33619FfaBA2142785C2314eF2A95c622",
+        "spentWei": "120000000000000"
+      },
+      "policyApproved": false
+    }
+  ]
+}

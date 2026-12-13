@@ -1,0 +1,18 @@
+{
+  "network": "688689",
+  "deployer": "0x9d1dFe9D7E150dB7b011e9ad5d4f13318C287247",
+  "registry": "0x6971878d08a820dcd2ac83a879752788ade4f6c5",
+  "issuer": "0x8A84b2Baf42FAE718f48e02A6FC4BD367340ED94",
+  "operator": "0x9d1dFe9D7E150dB7b011e9ad5d4f13318C287247",
+  "target": "0x8C8bd92385A2945b1C9Dc3e6E33b4b24E09c0983",
+  "maxSerials": 1000,
+  "maxBudgetWei": "5000000000000000",
+  "maxGas": "150000",
+  "epochCeilingPros": "5.0",
+  "address": "0x20FA64e11bf86812687298d823cB7cfB095FF68e",
+  "deployTx": "0xd4cfbced2e25c665095e87941a97f468781f2cc14d763b36349cf8dcb53d0a0c",
+  "allowTargetTx": "0xce07774dd159534fd3a1d6fe60ca308429d5130d4b0e76892c13a3803643a2c9",
+  "unpauseTx": "0xffef5e6d6685d7b5e301966ad0775fd82e45b975119e29f0b553c2defad51051",
+  "deployedAt": "2026-12-13T00:02:11.415Z",
+  "note": "Unfunded until Track 1 funding: willPay decisions are exercised via checkPayment previews and direct self-paid willPay calls."
+}

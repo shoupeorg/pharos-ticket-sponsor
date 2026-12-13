@@ -1,0 +1,117 @@
+{
+  "kind": "SponsoredClient against ChallengeSponsor (real 0x53 transactions)",
+  "network": {
+    "chainId": "688689",
+    "rpc": "atlantic.dplabs-internal.com"
+  },
+  "sponsor": "0xfa219F1493D5ee63cEbC266327E40F0A299D431B",
+  "target": "0x8C8bd92385A2945b1C9Dc3e6E33b4b24E09c0983",
+  "broadcast": true,
+  "generatedAt": "2026-12-13T00:05:41.301Z",
+  "steps": [
+    {
+      "step": "B control: sponsored run(1)",
+      "wallet": "B",
+      "sender": "0xFE7c62385D84eed6eF113Bf490c2c729DBD1669a",
+      "call": "run(1)",
+      "stage": "SPONSORED_SUCCESS",
+      "reason": null,
+      "hint": null,
+      "decision": {
+        "name": "Approved",
+        "reserveWei": "69654000000000"
+      },
+      "tx": {
+        "hash": "0xc7f633a4ff5c32baabebb7bab6f3003acc2652d5ad691a5679c4f37c0370b129",
+        "block": 34528721,
+        "status": 1,
+        "gasUsed": "34266",
+        "effectiveGasPrice": "1000000000",
+        "explorer": "https://atlantic.pharosscan.xyz/tx/0xc7f633a4ff5c32baabebb7bab6f3003acc2652d5ad691a5679c4f37c0370b129"
+      },
+      "senderPaidWei": "0",
+      "before": {
+        "block": 34528715,
+        "balanceWei": "19979000000000000",
+        "challengeBudgetWei": "10000000000000000"
+      },
+      "after": {
+        "block": 34528721,
+        "balanceWei": "19979000000000000",
+        "challengeBudgetWei": "9930346000000000"
+      }
+    },
+    {
+      "step": "A revert guard: run(0) refused before signing",
+      "wallet": "A",
+      "sender": "0xC4f49cdB33619FfaBA2142785C2314eF2A95c622",
+      "call": "run(0)",
+      "stage": "TARGET_WOULD_REVERT",
+      "reason": "TargetReverts",
+      "hint": "The call reverts. Not sending it saves your sponsor quota.",
+      "decision": null,
+      "tx": null,
+      "senderPaidWei": "0",
+      "before": {
+        "block": 34528728,
+        "balanceWei": "19907662000000000",
+        "challengeBudgetWei": "20000000000000000"
+      },
+      "after": {
+        "block": 34528730,
+        "balanceWei": "19907662000000000",
+        "challengeBudgetWei": "20000000000000000"
+      }
+    },
+    {
+      "step": "C decline guard: run(1) with no budget refused before signing",
+      "wallet": "C",
+      "sender": "0x9d1dFe9D7E150dB7b011e9ad5d4f13318C287247",
+      "call": "run(1)",
+      "stage": "SPONSOR_WOULD_DECLINE",
+      "reason": "InsufficientBudget",
+      "hint": "The voucher budget is used up. Request a new voucher or pay gas yourself.",
+      "decision": {
+        "name": "InsufficientBudget",
+        "reserveWei": "69654000000000"
+      },
+      "tx": null,
+      "senderPaidWei": "0",
+      "before": {
+        "block": 34528731,
+        "balanceWei": "17674580000000000",
+        "challengeBudgetWei": "0"
+      },
+      "after": {
+        "block": 34528731,
+        "balanceWei": "17674580000000000",
+        "challengeBudgetWei": "0"
+      }
+    },
+    {
+      "step": "Contrast: A sends run(0) without the guard (approved, target reverts, quota burned)",
+      "wallet": "A",
+      "sender": "0xC4f49cdB33619FfaBA2142785C2314eF2A95c622",
+      "tx": {
+        "hash": "0x5a8bbbfa5fcf16ccb8d1fed153914cfccce8fb1cc8c9790eccbc889b4090d92a",
+        "block": 34528736,
+        "status": 0,
+        "gasUsed": "34233",
+        "effectiveGasPrice": "1000000000",
+        "explorer": "https://atlantic.pharosscan.xyz/tx/0x5a8bbbfa5fcf16ccb8d1fed153914cfccce8fb1cc8c9790eccbc889b4090d92a"
+      },
+      "quotaBurnedWei": "120000000000000",
+      "senderPaidWei": "0",
+      "before": {
+        "block": 34528732,
+        "balanceWei": "19907662000000000",
+        "challengeBudgetWei": "20000000000000000"
+      },
+      "after": {
+        "block": 34528736,
+        "balanceWei": "19907662000000000",
+        "challengeBudgetWei": "19880000000000000"
+      }
+    }
+  ]
+}

@@ -15,7 +15,7 @@
     "issuer": "node issuer/server.js",
     "keeper:advance": "node scripts/keeper.mjs advance",
     "status": "node scripts/status.mjs",
-    "verify:preflight": "node scripts/verify-preflight.mjs",
+    "verify:preflight": "node scripts/verify-onchain.mjs",
     "verify:onchain": "node scripts/verify-onchain.mjs",
     "verify:sponsored": "node scripts/verify-sponsored.mjs"
   },
