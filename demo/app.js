@@ -39,7 +39,7 @@ const link = (path, text) => `<a href="${ATLANTIC.explorerUrl}/${path}" target="
 const json = (o) => JSON.stringify(o, (_, v) => (typeof v === 'bigint' ? v.toString() : v), 2);
 
 function status(text) {
-  $('#status').innerHTML = `<span class="status-dot"></span> ${esc(text)}`;
+  $('#status').innerHTML = `<i class="dot"></i> ${esc(text)}`;
 }
 
 // Storage is a convenience only: the demo works without it.
@@ -61,13 +61,14 @@ function render(state, html) {
 }
 
 function working(cmd, line) {
-  render('WORKING', `<p class="terminal-command">C:\\PHAROS&gt; ${esc(cmd)}</p><h2>${esc(line)}<span class="cursor">_</span></h2><div class="pixel-progress">${'<span></span>'.repeat(8)}</div>`);
+  render('WORKING', `<p class="terminal-command">C:\\PHAROS&gt; ${esc(cmd)}</p><h3>${esc(line)}<span class="cursor">_</span></h3><div class="pixel-progress">${'<span></span>'.repeat(8)}</div>`);
 }
 
-function verdictBlock({ cmd, ok, title, body, rows = [], evidence }) {
+function verdictBlock({ cmd, ok, title, code, body, rows = [], evidence }) {
   render(ok ? 'APPROVED' : 'BLOCKED', `
     <p class="terminal-command">C:\\PHAROS&gt; ${esc(cmd)}</p>
-    <span class="verdict ${ok ? 'ok' : 'no'}">${ok ? '✓' : '×'} ${esc(title)}</span>
+    <span class="verdict ${ok ? 'ok' : 'no'}">${ok ? '✓' : '×'} ${esc(title)}</span><br>
+    ${code ? `<span class="code-tag">contract says: ${esc(code)}</span>` : ''}
     <p>${body}</p>
     ${rows.length ? `<p class="terminal-note">${rows.map(([k, v]) => `${esc(k)}: <b>${esc(v)}</b>`).join('<br>')}</p>` : ''}
     ${evidence ? `<pre>${esc(json(evidence))}</pre>` : ''}`);
@@ -83,7 +84,7 @@ async function refreshWallet() {
   $('#wallet').innerHTML = kv([
     ['Address', link(`address/${wallet.address}`, short(wallet.address))],
     ['Balance', esc(pros(bal))],
-    ['Activated', activated ? 'YES' : 'NOT YET (send any amount once)'],
+    ['Activated', activated ? 'YES' : 'Not yet (Pharos needs any tiny deposit once)'],
   ]);
 }
 
@@ -127,8 +128,8 @@ async function requestVoucher() {
   verdictBlock({
     cmd: 'issue_voucher',
     ok: true,
-    title: 'VOUCHER ISSUED',
-    body: 'Signed instantly, no transaction needed. It works only for this wallet, this contract and this function, and it expires when the operator starts the next epoch.',
+    title: 'You got a voucher',
+    body: 'Signed instantly, no transaction and no gas needed. It only works for this wallet, this contract and this function, with a small budget, and it expires when the app starts a new period.',
     evidence: { voucher, payerDataBytes: ethers.getBytes(payerData).length, payerData },
   });
   status('VOUCHER READY');
@@ -151,7 +152,7 @@ async function preview(sender, pd, n = 1) {
 
 function needVoucher() {
   if (payerData) return false;
-  verdictBlock({ cmd: 'check', ok: false, title: 'NO VOUCHER', body: 'Request a voucher first (02).' });
+  verdictBlock({ cmd: 'check', ok: false, title: 'Get a voucher first', body: 'Press GET A VOUCHER in step 2.' });
   return true;
 }
 
@@ -162,8 +163,9 @@ const TRIES = {
     return {
       cmd: 'willPay --as another_wallet',
       ok: d.approved,
-      title: d.decisionName,
-      body: `A different wallet (${esc(short(thief.address))}) sent your exact voucher bytes. The voucher names its sender, so the sponsor refuses. Your voucher and budget are untouched.`,
+      title: d.approved ? 'Approved' : 'Blocked · stolen voucher',
+      code: d.decisionName,
+      body: `Another wallet (${esc(short(thief.address))}) tried to use your exact voucher. The voucher has your wallet's address written inside it, so the sponsor says no. Your voucher and budget are untouched.`,
       rows: [['Read at block', block]],
       evidence: { checkPayment: { from: tx.sender, payerDataOf: wallet.address }, decision: d.decisionName },
     };
@@ -175,8 +177,9 @@ const TRIES = {
     return {
       cmd: 'willPay --voucher forged',
       ok: d.approved,
-      title: d.decisionName,
-      body: 'Same fields, but signed by a key that is not the sponsor\'s issuer. Every field is covered by the EIP-712 signature, so nothing can be faked or edited.',
+      title: d.approved ? 'Approved' : 'Blocked · fake signature',
+      code: d.decisionName,
+      body: 'Someone made the same voucher but signed it with their own key instead of the app\'s key. The sponsor only trusts the app\'s signature, so fake or edited vouchers never work.',
       rows: [['Signer', short(forger.address)], ['Read at block', block]],
       evidence: { signer: forger.address, sponsorIssuer: issuer.address, decision: d.decisionName },
     };
@@ -187,8 +190,9 @@ const TRIES = {
     return {
       cmd: 'willPay --budget 1PROS --signed-by real_issuer',
       ok: d.approved,
-      title: d.decisionName,
-      body: 'This voucher has a genuine issuer signature, as if the backend key leaked. The contract still refuses: the budget per voucher is capped on-chain, so a stolen key cannot drain the pool.',
+      title: d.approved ? 'Approved' : 'Blocked · above the limit',
+      code: d.decisionName,
+      body: 'This voucher asks for 1 PROS and has a <b>real</b> app signature, as if a hacker stole the app\'s key. The contract still says no: the maximum per voucher is written into the contract, so even a stolen key cannot empty the gas fund.',
       rows: [['Read at block', block]],
       evidence: { requestedBudgetWei: ethers.parseEther('1'), decision: d.decisionName },
     };
@@ -199,8 +203,9 @@ const TRIES = {
     return {
       cmd: 'send run(0)',
       ok: false,
-      title: 'NOT SENT · TARGET WOULD REVERT',
-      body: `The sponsor's policy says <b>${esc(d.decisionName)}</b> (right contract, right function), but run(0) reverts. On Pharos an approved call that reverts still spends sponsor quota, so the SDK simulates first and never broadcasts it.`,
+      title: 'Not sent · this call would fail',
+      code: `${d.decisionName}, but run(0) reverts`,
+      body: 'The sponsor would accept this voucher, but the call itself (run with 0) fails. On Pharos a failed call still uses up the sponsor\'s budget, so the SDK tests it first and simply does not send it. Nobody pays anything.',
       rows: [['Sponsor decision', d.decisionName], ['Simulation', sim.ok ? 'ok' : 'reverts'], ['Read at block', block]],
       evidence: { sponsorDecision: d.decisionName, simulation: sim.ok ? 'ok' : (sim.message ?? 'reverted') },
     };
@@ -228,10 +233,11 @@ async function send() {
 
     if (!plan.ok) {
       const why = {
-        NOT_ACTIVATED: `The sponsor already says <b>${esc(d.decisionName)}</b>. Pharos also needs every address to receive funds once before it can send anything. Send any tiny amount to ${esc(short(wallet.address))} (for example from the faucet), then send again: gas stays on the sponsor.`,
-        SPONSOR_UNFUNDED: `The sponsor says <b>${esc(d.decisionName)}</b> for this exact transaction. Its vault in SponsorRegistry is not funded yet, so the RPC would reject it before inclusion. Once funded, this button sends it for real.`,
+        NOT_ACTIVATED: `The sponsor said <b>yes</b> to this exact transaction. One more Pharos rule: a brand-new address must receive any tiny amount once ("activate once, run gasless after"). Send a little PROS to ${esc(short(wallet.address))}, then press send again. The gas still comes from the sponsor.`,
+        SPONSOR_UNFUNDED: 'The sponsor said <b>yes</b> to this exact transaction. Its gas fund on Pharos is not topped up yet, so the network would turn it away. As soon as it is funded, this button sends it for real.',
       }[plan.stage] ?? esc(plan.hint ?? plan.reason);
-      verdictBlock({ cmd: 'send_gasless run(1)', ok: false, title: `NOT SENT · ${plan.stage}`, body: why, rows: [['Sponsor policy', d.decisionName], ['Read at block', block]], evidence: { stage: plan.stage, reason: plan.reason, policyLine } });
+      const approvedYet = d.approved;
+      verdictBlock({ cmd: 'send_gasless run(1)', ok: approvedYet, title: approvedYet ? 'Sponsor says yes · not sent yet' : 'Not sent', code: `${d.decisionName} · ${plan.stage}`, body: why, rows: [['Read at block', block]], evidence: { stage: plan.stage, reason: plan.reason, policyLine } });
       status('NOT SENT');
       return;
     }
@@ -243,7 +249,8 @@ async function send() {
     verdictBlock({
       cmd: 'send_gasless run(1)',
       ok: r.stage === 'SPONSORED_SUCCESS',
-      title: r.stage,
+      title: r.stage === 'SPONSORED_SUCCESS' ? 'Sent · the sponsor paid the gas' : 'Not completed',
+      code: r.stage,
       body: r.hash ? `Transaction ${link(`tx/${r.hash}`, short(r.hash))} in block ${esc(r.blockNumber)}. Your balance: ${esc(pros(before))} → ${esc(pros(after))}. The sponsor paid the gas.` : esc(r.hint ?? r.reason ?? ''),
       rows: [['Gas used', r.gasUsed ?? '—'], ['Sender paid', pros(before - after)]],
       evidence: { hash: r.hash, stage: r.stage, status: r.status },
@@ -263,12 +270,12 @@ async function loadConfig() {
     ]);
     $('#ceiling').textContent = pros(ceiling);
     $('#config').innerHTML = kv([
-      ['Epoch', esc(epoch)],
-      ['Serials per epoch', esc(serials)],
-      ['Budget cap per voucher', esc(pros(cap))],
+      ['Current period', esc(epoch)],
+      ['Seats per period', esc(serials)],
+      ['Max per voucher', esc(pros(cap))],
       ['Gas-limit cap', esc(gas)],
-      ['Issuer (public demo key)', link(`address/${iss}`, short(iss))],
-      ['Vault locked', esc(pros(vault.lockedWei))],
+      ['App signing key (public here)', link(`address/${iss}`, short(iss))],
+      ['Gas fund locked', esc(pros(vault.lockedWei))],
       ['State', paused ? 'PAUSED' : 'ACTIVE'],
     ]);
   } catch (e) {
