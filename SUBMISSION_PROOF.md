@@ -56,6 +56,19 @@ Script: `node scripts/verify-sponsored.mjs --broadcast --contrast`. Evidence: [`
 
 The two refusals are reproducible preflight decisions (inputs, decision, reason are in the evidence file). The contrast transaction is the on-chain proof of what the first refusal avoided.
 
+## Bonus: concurrent race for one serial
+
+Script: `node scripts/verify-concurrency.mjs --broadcast`. Evidence: [`evidence/voucher-concurrency-race.json`](evidence/voucher-concurrency-race.json).
+
+The event's race micro-pool sponsor was not published, so the race runs against this policy's own "last slot": A and C each hold a genuine voucher for the same serial (506, epoch 1), as if the issuer had one slot left and handed it out twice. Both direct `willPay` calls were pre-signed offline and broadcast concurrently with `Promise.allSettled`.
+
+| Execution order | Sender | Tx | Block · index | Outcome |
+| --- | --- | --- | --- | --- |
+| 1 | A | [`0xdf4b2dfe…0b26`](https://atlantic.pharosscan.xyz/tx/0xdf4b2dfedfbbe0f40572615dabc8169ad202fdf542ed9d09926806a346700b26) | 34575007 · 0 | Approved, `VoucherCharged` emitted |
+| 2 | C | [`0x5797a8a9…7211`](https://atlantic.pharosscan.xyz/tx/0x5797a8a93c00fdb5c6cb35d523e1ab601add1f4177b3f058ca524cd883e97211) | 34575007 · 1 | Declined (`SerialTaken`), no log |
+
+Both landed in the same block. Exactly one request was approved, the first to execute, and `serialOf(1, 506)` at block 34575007 is A. The ChallengeSponsor quotas were not used.
+
 ## Fee attribution
 
 Shared registry balance changes are not used as evidence. Each fee is attributed from the receipt, the sender's balance at stated blocks and the sponsor's own logs and state.

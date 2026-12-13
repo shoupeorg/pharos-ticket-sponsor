@@ -17,7 +17,8 @@
     "status": "node scripts/status.mjs",
     "verify:preflight": "node scripts/verify-onchain.mjs",
     "verify:onchain": "node scripts/verify-onchain.mjs",
-    "verify:sponsored": "node scripts/verify-sponsored.mjs"
+    "verify:sponsored": "node scripts/verify-sponsored.mjs",
+    "verify:race": "node scripts/verify-concurrency.mjs"
   },
   "dependencies": { "ethers": "6.17.0" }
 }

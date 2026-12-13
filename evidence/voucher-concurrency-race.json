@@ -1,0 +1,38 @@
+{
+  "kind": "Bonus: concurrent race for one VoucherSponsor serial",
+  "sponsor": "0x20FA64e11bf86812687298d823cB7cfB095FF68e",
+  "epoch": 1,
+  "serial": 506,
+  "executionOrder": [
+    {
+      "racer": "A",
+      "sender": "0xC4f49cdB33619FfaBA2142785C2314eF2A95c622",
+      "broadcast": "fulfilled",
+      "hash": "0xdf4b2dfedfbbe0f40572615dabc8169ad202fdf542ed9d09926806a346700b26",
+      "block": 34575007,
+      "transactionIndex": 0,
+      "status": 1,
+      "approved": true,
+      "explorer": "https://atlantic.pharosscan.xyz/tx/0xdf4b2dfedfbbe0f40572615dabc8169ad202fdf542ed9d09926806a346700b26"
+    },
+    {
+      "racer": "C",
+      "sender": "0x9d1dFe9D7E150dB7b011e9ad5d4f13318C287247",
+      "broadcast": "fulfilled",
+      "hash": "0x5797a8a93c00fdb5c6cb35d523e1ab601add1f4177b3f058ca524cd883e97211",
+      "block": 34575007,
+      "transactionIndex": 1,
+      "status": 1,
+      "approved": false,
+      "explorer": "https://atlantic.pharosscan.xyz/tx/0x5797a8a93c00fdb5c6cb35d523e1ab601add1f4177b3f058ca524cd883e97211"
+    }
+  ],
+  "approvedCount": 1,
+  "serialHolderAfter": {
+    "block": 34575007,
+    "holder": "0xC4f49cdB33619FfaBA2142785C2314eF2A95c622"
+  },
+  "firstExecutedWon": true,
+  "pass": true,
+  "generatedAt": "2026-12-13T17:35:37.511Z"
+}

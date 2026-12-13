@@ -22,3 +22,13 @@
 .terminal pre{white-space:pre-wrap;font-size:10px;line-height:1.6;background:rgba(0,0,0,.25);padding:10px;margin:14px 0 0;max-height:260px;overflow:auto}
 .output-window{margin-bottom:25px}
 @media(max-width:700px){.grid2,.attack{grid-template-columns:1fr}.kv div{grid-template-columns:1fr;gap:3px}}
+
+.compare{border:2px solid #000;font-size:11px;margin-top:8px}
+.compare>div{display:grid;grid-template-columns:170px 1fr 1.4fr;border-bottom:1px dotted #999}
+.compare>div:last-child{border:0}
+.compare>div>*{padding:10px 12px;line-height:1.5}
+.compare .ch{background:var(--chrome);border-bottom:2px solid #000;font-weight:bold;font-size:10px;letter-spacing:.6px}
+.compare .ch span:last-child{background:var(--blue);color:#fff}
+.compare b{background:#eef0ff;color:var(--blue)}
+.compare span:first-child{font-family:Tahoma,Arial,sans-serif;font-size:10px;color:#333}
+@media(max-width:700px){.compare>div{grid-template-columns:1fr}}

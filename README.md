@@ -45,6 +45,18 @@ Defence in depth on-chain: an owner-managed target allowlist, a global gas-limit
 
 See [docs/DESIGN.md](docs/DESIGN.md) for the threat model and what this does not solve.
 
+## Why not just a verifying paymaster?
+
+Signed sponsorship vouchers are a known pattern on Ethereum (the ERC-4337 verifying paymaster). Copying it to Pharos breaks, because Pharos runs the sponsor's `willPay` under different rules. This is what changes:
+
+| | Ethereum verifying paymaster | VoucherSponsor on Pharos |
+| --- | --- | --- |
+| Expiry | `validUntil` timestamp | Epoch counter. `willPay` may not read block time |
+| Leaked signer key | Can spend the whole deposit | Stops at `maxSerialsPerEpoch × maxBudgetPerVoucherWei` per epoch |
+| Global limit | Off-chain bookkeeping | On-chain ceiling with no shared storage slot |
+| Writes per approval | Nonce bookkeeping in a shared contract | One per-serial slot, so sponsored transactions stay parallel |
+| Infrastructure | EntryPoint, bundler, UserOperations | Native `0x53` transaction, voucher in `payerData` |
+
 ## Live demo
 
 [`demo/`](demo/) is a static page that uses the same SDK modules in the browser. A new zero-balance wallet requests a voucher and the page asks the deployed contract, live, what it would decide: your own voucher is approved; a copied voucher, a forged signature and an oversized budget are refused; and `run(0)` is approved by the policy but never sent, because it would revert and burn quota.
@@ -126,6 +138,7 @@ node scripts/keeper.mjs advance --broadcast
 npm run verify:preflight                         # read-only policy decisions on the deployed sponsor
 node scripts/verify-onchain.mjs --broadcast      # policy boundaries on-chain with A and C
 node scripts/verify-sponsored.mjs --broadcast --contrast   # real 0x53 txs via ChallengeSponsor, incl. B control
+node scripts/verify-concurrency.mjs --broadcast  # bonus: two wallets race for one serial
 ```
 
 Each script writes its evidence file with transaction hashes, block heights, previews and state reads. Results and the fee-attribution write-up are in [SUBMISSION_PROOF.md](SUBMISSION_PROOF.md).

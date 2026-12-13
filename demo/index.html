@@ -75,7 +75,28 @@
         </div>
       </fieldset>
       <fieldset class="reader">
-        <legend>06 · USE IT IN YOUR APP</legend>
+        <legend>06 · WHY NOT JUST AN ETHEREUM PAYMASTER?</legend>
+        <p class="muted" style="margin-top:0">Signed vouchers exist on Ethereum (the ERC-4337 verifying paymaster). Copied to Pharos they break, because <code>willPay</code> runs under different rules. What changes:</p>
+        <div class="compare">
+          <div class="ch"><span></span><span>ETHEREUM PAYMASTER</span><span>VOUCHER SPONSOR ON PHAROS</span></div>
+          <div><span>Expiry</span><span>validUntil timestamp</span><b>Epoch counter: willPay may not read block time</b></div>
+          <div><span>Leaked signer key</span><span>Can spend the whole deposit</span><b>Stops at serials × budget cap per epoch</b></div>
+          <div><span>Global limit</span><span>Off-chain bookkeeping</span><b>On-chain ceiling, no shared storage slot</b></div>
+          <div><span>Writes per approval</span><span>Shared nonce bookkeeping</span><b>One per-serial slot: transactions stay parallel</b></div>
+          <div><span>Infrastructure</span><span>EntryPoint + bundler</span><b>Native 0x53 tx, voucher in payerData</b></div>
+        </div>
+        <div class="race">
+          <p class="kicker" style="margin:18px 0 8px">BONUS · TWO WALLETS RACE FOR ONE SERIAL (SAME BLOCK)</p>
+          <dl class="kv">
+            <div><dt>#1 · wallet A · index 0</dt><dd>APPROVED · <a href="https://atlantic.pharosscan.xyz/tx/0xdf4b2dfedfbbe0f40572615dabc8169ad202fdf542ed9d09926806a346700b26" target="_blank" rel="noreferrer">0xdf4b2dfe…0b26 ↗</a></dd></div>
+            <div><dt>#2 · wallet C · index 1</dt><dd>SerialTaken · <a href="https://atlantic.pharosscan.xyz/tx/0x5797a8a93c00fdb5c6cb35d523e1ab601add1f4177b3f058ca524cd883e97211" target="_blank" rel="noreferrer">0x5797a8a9…7211 ↗</a></dd></div>
+            <div><dt>Result</dt><dd>Exactly one winner, block 34575007, no shared counter needed</dd></div>
+          </dl>
+        </div>
+      </fieldset>
+
+      <fieldset class="reader">
+        <legend>07 · USE IT IN YOUR APP</legend>
         <p class="muted" style="margin-top:0">Three pieces, all in the <a href="https://github.com/shoupeorg/pharos-voucher-sponsor" target="_blank" rel="noreferrer">repository ↗</a>. Full guide in its README.</p>
         <dl class="kv">
           <div><dt>1 · Deploy the sponsor</dt><dd><code>node scripts/deploy.mjs --broadcast</code><br>Set your target contract, serials per epoch and budget cap. Then fund its vault.</dd></div>
