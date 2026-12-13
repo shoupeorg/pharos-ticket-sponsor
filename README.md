@@ -8,6 +8,7 @@ A reusable `willPay` sponsor policy (Track 1) plus the two off-chain pieces ever
 | --- | --- |
 | Network | Pharos Atlantic testnet, chain ID `688689` |
 | Deployed `VoucherSponsor` | [`0x20FA64e11bf86812687298d823cB7cfB095FF68e`](https://atlantic.pharosscan.xyz/address/0x20FA64e11bf86812687298d823cB7cfB095FF68e) (source verified) |
+| Live demo | [shoupeorg.github.io/pharos-voucher-sponsor/demo](https://shoupeorg.github.io/pharos-voucher-sponsor/demo/) |
 | Tests | 31 Foundry tests (2 fuzz) + 10 end-to-end JS tests on a local chain |
 | On-chain evidence | [`evidence/`](evidence/) and [SUBMISSION_PROOF.md](SUBMISSION_PROOF.md) |
 
@@ -44,6 +45,12 @@ Defence in depth on-chain: an owner-managed target allowlist, a global gas-limit
 
 See [docs/DESIGN.md](docs/DESIGN.md) for the threat model and what this does not solve.
 
+## Live demo
+
+[`demo/`](demo/) is a static page that uses the same SDK modules in the browser. A new zero-balance wallet requests a voucher and the page asks the deployed contract, live, what it would decide: your own voucher is approved; a copied voucher, a forged signature and an oversized budget are refused; and `run(0)` is approved by the policy but never sent, because it would revert and burn quota.
+
+The demo runs against a separate instance, [`0x79c557ecce298219dA251631DA34175D047a7Be6`](https://atlantic.pharosscan.xyz/address/0x79c557ecce298219dA251631DA34175D047a7Be6) (source verified), whose issuer key is **published in the page on purpose**: anyone can sign vouchers with it, and the contract still stops each epoch at 100 serials × 0.001 PROS = 0.1 PROS. The main sponsor's issuer key stays private.
+
 ## Repository
 
 ```
@@ -55,6 +62,7 @@ sdk/tx0x53.js                   0x53 envelope encoder (adapted from the challeng
 issuer/issuer.js                VoucherIssuer: eligibility hook, serial bookkeeping, signing
 issuer/server.js                minimal HTTP issuer service
 scripts/                        deploy, keeper, status and verification scripts
+demo/                           browser demo (GitHub Pages)
 evidence/                       on-chain evidence written by the verification scripts
 ```
 

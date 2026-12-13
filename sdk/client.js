@@ -161,9 +161,15 @@ export class SponsoredClient {
       this.provider.call({ to: this.registry, data: registryIface.encodeFunctionData('withdrawalOf', [this.sponsor]) }),
     ]);
     const [pendingExitWei] = registryIface.decodeFunctionResult('withdrawalOf', withdrawal);
+    const lockedWei = BigInt(locked);
+    const maxGasPriceWei = BigInt(cap);
+    // Approximation from the Atlantic docs: about 200 PROS of water level at a 10 gwei cap.
+    const approxWaterLevelWei = maxGasPriceWei * 20_000_000_000n;
     return {
-      lockedWei: BigInt(locked),
-      maxGasPriceWei: BigInt(cap),
+      lockedWei,
+      approxWaterLevelWei,
+      likelyBelowWaterLevel: lockedWei < approxWaterLevelWei,
+      maxGasPriceWei,
       pendingExitWei,
       exiting: pendingExitWei > 0n,
     };
@@ -207,6 +213,9 @@ export class SponsoredClient {
 
     // 4. Vault: below the water level or exiting means the RPC rejects before inclusion.
     const vault = await this.vaultHealth();
+    if (vault.lockedWei === 0n || vault.maxGasPriceWei === 0n) {
+      return { ok: false, stage: 'SPONSOR_UNFUNDED', reason: 'SponsorUnfunded', hint: 'The sponsor has no locked balance or gas-price cap in SponsorRegistry yet, so the RPC would reject the transaction.', tx, vault };
+    }
     if (vault.exiting) return { ok: false, stage: 'SPONSOR_EXITING', reason: 'SponsorExiting', tx, vault };
     if (vault.maxGasPriceWei > 0n && tx.maxFeePerGas > vault.maxGasPriceWei) {
       return { ok: false, stage: 'FEE_ABOVE_SPONSOR_CAP', reason: 'FeeAboveSponsorCap', hint: `Use maxFeePerGas <= ${vault.maxGasPriceWei}`, tx, vault };

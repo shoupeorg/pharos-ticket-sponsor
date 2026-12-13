@@ -2,7 +2,7 @@
 // Deploys VoucherSponsor to Pharos Atlantic, allowlists the target and records the deployment.
 //
 //   node scripts/deploy.mjs            # dry run: prints the plan
-//   node scripts/deploy.mjs --broadcast
+//   node scripts/deploy.mjs --broadcast [--out file.json]
 //
 // Environment (.env): PHAROS_RPC_URL, DEPLOYER_PRIVATE_KEY, ISSUER_ADDRESS (or ISSUER_PRIVATE_KEY),
 //   OPERATOR_ADDRESS (defaults to deployer), VOUCHER_TARGET, MAX_SERIALS, MAX_BUDGET_WEI, MAX_GAS
@@ -16,6 +16,8 @@ import { ATLANTIC } from '../sdk/client.js';
 
 loadEnv();
 const broadcast = process.argv.includes('--broadcast');
+const outIdx = process.argv.indexOf('--out');
+const outFile = outIdx > 0 ? process.argv[outIdx + 1] : 'atlantic-688689.json';
 const env = (k, d) => process.env[k] ?? d;
 
 const provider = new ethers.JsonRpcProvider(env('PHAROS_RPC_URL', ATLANTIC.rpcUrl), undefined, { staticNetwork: true });
@@ -72,5 +74,5 @@ const record = {
   note: 'Unfunded until Track 1 funding: willPay decisions are exercised via checkPayment previews and direct self-paid willPay calls.',
 };
 fs.mkdirSync(path.join(ROOT, 'deployments'), { recursive: true });
-fs.writeFileSync(path.join(ROOT, 'deployments/atlantic-688689.json'), JSON.stringify(record, null, 2) + '\n');
+fs.writeFileSync(path.join(ROOT, 'deployments', outFile), JSON.stringify(record, null, 2) + '\n');
 console.log(JSON.stringify(record, null, 2));

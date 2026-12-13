@@ -61,6 +61,8 @@ before(async () => {
   ]);
   await (await sponsor.setAllowedTarget(await game.getAddress(), true)).wait();
   await (await sponsor.setPaused(false)).wait();
+  await (await sponsor.setVaultMaxGasPrice(ethers.parseUnits('10', 'gwei'))).wait();
+  await (await sponsor.fundAndLock({ value: ethers.parseEther('300') })).wait();
   stateDir = fs.mkdtempSync(path.join(os.tmpdir(), 'issuer-'));
 });
 

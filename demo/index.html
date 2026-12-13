@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pharos Voucher Sponsor · Gasless Demo</title>
+<meta name="description" content="A zero-balance wallet gets a signed voucher and transacts gaslessly on Pharos Atlantic. Every check runs live against the deployed sponsor.">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="pharos-logo.png">
+<script type="importmap">{"imports":{"ethers":"https://cdn.jsdelivr.net/npm/ethers@6.17.0/dist/ethers.min.js"}}</script>
+</head>
+<body>
+<main class="desktop">
+  <header class="desktop-header">
+    <a class="brand" href="./"><span class="logo-box"><img src="pharos-logo.png" alt="Pharos logo" width="286" height="358"></span><span>PHAROS<span class="brand-sub">VOUCHER SPONSOR</span></span></a>
+    <span class="desktop-badge">ATLANTIC / 688689</span>
+  </header>
+
+  <section class="app-window" aria-label="Voucher sponsor demo">
+    <div class="titlebar"><span class="titlebar-name"><span class="app-icon" aria-hidden="true">▤</span> VOUCHER SPONSOR.EXE</span><span class="window-chrome" aria-hidden="true"><i>_</i><i>□</i><i>×</i></span></div>
+    <div class="menubar"><span>Gasless onboarding</span><span>LIVE ON-CHAIN CHECKS</span><span class="menu-right">TESTNET</span></div>
+
+    <div class="window-body">
+      <section class="intro">
+        <p class="kicker">PHAROS NETWORK / SPONSORED TRANSACTIONS</p>
+        <h1>THE APP PAYS THE GAS<span class="cursor" aria-hidden="true">_</span></h1>
+        <p>A brand-new wallet with zero PROS gets a signed voucher from the app and can transact without holding gas. Every decision below is read live from the deployed <a href="https://atlantic.pharosscan.xyz/address/0x79c557ecce298219dA251631DA34175D047a7Be6" target="_blank" rel="noreferrer">VoucherSponsor contract ↗</a>.</p>
+      </section>
+
+      <div class="grid2">
+        <fieldset class="reader">
+          <legend>01 · YOUR WALLET</legend>
+          <dl class="kv" id="wallet"><div><dt>Address</dt><dd>…</dd></div></dl>
+          <div class="btn-row"><button class="sample-button" id="newWallet" type="button">NEW EMPTY WALLET</button></div>
+          <p class="muted">Created in this browser, never funded. Pharos only asks that an address receives any amount once ("activate once, run gasless after").</p>
+        </fieldset>
+
+        <fieldset class="reader">
+          <legend>02 · VOUCHER FROM THE APP</legend>
+          <dl class="kv" id="voucher"><div><dt>Status</dt><dd>No voucher yet</dd></div></dl>
+          <div class="btn-row"><button class="primary" id="getVoucher" type="button">REQUEST VOUCHER →</button></div>
+          <p class="muted">In a real app your backend signs this after its own check (login, captcha…). Here the browser signs with a demo key that is public on purpose. See 05.</p>
+        </fieldset>
+      </div>
+
+      <fieldset class="reader">
+        <legend>03 · TRY IT</legend>
+        <div class="btn-row"><button class="primary" id="send" type="button">SEND GASLESS · run(1) →</button></div>
+        <div class="attack">
+          <button type="button" data-try="steal"><b>STEAL IT</b>Another wallet copies your voucher</button>
+          <button type="button" data-try="forge"><b>FORGE IT</b>Voucher signed by an unknown key</button>
+          <button type="button" data-try="inflate"><b>INFLATE IT</b>1 PROS budget, genuine issuer signature</button>
+          <button type="button" data-try="waste"><b>WASTE IT</b>run(0): approved, then reverts</button>
+        </div>
+      </fieldset>
+
+      <section class="output-window" aria-live="polite">
+        <div class="output-title"><span>04 · SPONSOR_DECISION.OUT</span><span id="outState">READY</span></div>
+        <div class="terminal waiting" id="out">
+          <p class="terminal-command">C:\PHAROS&gt; ready</p>
+          <h2>AWAITING A VOUCHER<span class="cursor" aria-hidden="true">_</span></h2>
+          <p>Request a voucher, then send or try to break it.</p>
+        </div>
+      </section>
+
+      <fieldset class="reader">
+        <legend>05 · THE CEILING</legend>
+        <div class="grid2">
+          <div>
+            <p class="muted" style="margin-top:0">Most per-epoch spend this sponsor allows, whatever the issuer signs:</p>
+            <p class="ceiling" id="ceiling">…</p>
+            <p class="muted">The demo issuer key is in this page's source. Anyone can sign vouchers with it, and the contract still stops each epoch at this amount: serials × budget cap, enforced on-chain.</p>
+          </div>
+          <dl class="kv" id="config"><div><dt>Loading</dt><dd>…</dd></div></dl>
+        </div>
+      </fieldset>
+    </div>
+
+    <div class="statusbar"><span id="status"><span class="status-dot"></span> SYSTEM READY</span><span>NO WALLET EXTENSION NEEDED</span><span>LIVE · ATLANTIC RPC</span></div>
+  </section>
+
+  <footer><span>PHAROS VOUCHER SPONSOR · BUILD GASLESS ON PHAROS</span><a href="https://github.com/shoupeorg/pharos-voucher-sponsor" target="_blank" rel="noreferrer">SOURCE ON GITHUB ↗</a></footer>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>
