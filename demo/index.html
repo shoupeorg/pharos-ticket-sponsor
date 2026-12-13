@@ -74,6 +74,16 @@
           <dl class="kv" id="config"><div><dt>Loading</dt><dd>…</dd></div></dl>
         </div>
       </fieldset>
+      <fieldset class="reader">
+        <legend>06 · USE IT IN YOUR APP</legend>
+        <p class="muted" style="margin-top:0">Three pieces, all in the <a href="https://github.com/shoupeorg/pharos-voucher-sponsor" target="_blank" rel="noreferrer">repository ↗</a>. Full guide in its README.</p>
+        <dl class="kv">
+          <div><dt>1 · Deploy the sponsor</dt><dd><code>node scripts/deploy.mjs --broadcast</code><br>Set your target contract, serials per epoch and budget cap. Then fund its vault.</dd></div>
+          <div><dt>2 · Issue vouchers (backend)</dt><dd><code>await issuer.issue(user, { session })</code><br>Your own check decides who gets gas: login, captcha, NFT, account age.</dd></div>
+          <div><dt>3 · Send gasless (frontend)</dt><dd><code>await client.send(wallet, { to, data, payerData })</code><br>Never broadcasts a call the sponsor would decline or that would revert.</dd></div>
+          <div><dt>Expire vouchers</dt><dd><code>node scripts/keeper.mjs advance --broadcast</code><br>Run on a schedule, for example daily.</dd></div>
+        </dl>
+      </fieldset>
     </div>
 
     <div class="statusbar"><span id="status"><span class="status-dot"></span> SYSTEM READY</span><span>NO WALLET EXTENSION NEEDED</span><span>LIVE · ATLANTIC RPC</span></div>
