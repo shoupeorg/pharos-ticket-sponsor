@@ -20,8 +20,9 @@ code,pre{font-family:var(--mono)}
 /* text */
 .eyebrow{margin:0 0 10px;color:var(--blue);font-weight:bold;font-size:14px;letter-spacing:2px}
 .tag{background:var(--blue);color:#fff;padding:2px 8px;margin-left:8px;font-size:11px;letter-spacing:1px}
-h1{margin:0;font-size:clamp(42px,7vw,86px);line-height:.95;letter-spacing:-3px}
-.lead{font-family:var(--sans);font-size:clamp(17px,1.8vw,20px);line-height:1.6;max-width:720px;margin:18px 0 0}
+h1{margin:0;font-family:var(--mono);font-weight:bold;font-size:clamp(46px,7.4vw,96px);line-height:1.02;letter-spacing:-3px}
+h1 .blue{color:var(--blue)}
+.lead{font-family:var(--sans);font-size:clamp(17px,1.9vw,22px);line-height:1.7;max-width:640px;margin:26px 0 0}
 .say{font-family:var(--sans);font-size:17px;line-height:1.6;margin:0 0 14px}
 .say.small{font-size:15px;color:var(--soft)}
 .where{margin:0 0 8px;font-size:12px;font-weight:bold;letter-spacing:1.3px;color:var(--blue)}
@@ -29,9 +30,14 @@ h1{margin:0;font-size:clamp(42px,7vw,86px);line-height:.95;letter-spacing:-3px}
 @keyframes blink{50%{opacity:0}}
 
 /* hero */
-.hero{display:grid;grid-template-columns:auto 1fr;gap:clamp(18px,3vw,38px);align-items:center;padding-bottom:30px;border-bottom:2px solid #000}
-.logo{width:clamp(70px,9vw,110px);height:auto;display:block}
-.hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(24px,4vw,60px);align-items:center;padding:24px 0 44px;border-bottom:2px solid #000}
+.eyebrow{font-size:clamp(14px,1.5vw,18px);letter-spacing:4px}
+.hero-actions{display:flex;flex-wrap:wrap;gap:16px;margin-top:34px}
+.hero-actions .btn{font-size:clamp(14px,1.4vw,17px);padding:15px 20px}
+.logo-stage{position:relative;aspect-ratio:1/1.15;border:1px solid #cfcfc8;background-color:var(--paper);background-image:linear-gradient(#d9d9d2 1px,transparent 1px),linear-gradient(90deg,#d9d9d2 1px,transparent 1px);background-size:11.1% 9.6%;background-position:-1px -1px;display:grid;place-items:center;margin:14px}
+.logo-stage .logo{width:66%;height:auto;display:block}
+.logo-stage .x{position:absolute;font-style:normal;font-family:var(--sans);font-size:28px;line-height:1;color:#000}
+.logo-stage .tl{top:-15px;left:-9px}.logo-stage .tr{top:-15px;right:-9px}.logo-stage .bl{bottom:-15px;left:-9px}.logo-stage .br{bottom:-15px;right:-9px}
 
 /* buttons */
 .btn{display:inline-block;font-family:var(--mono);font-weight:bold;font-size:14px;letter-spacing:.5px;padding:12px 16px;background:var(--chrome);color:#000;border:2px solid #000;box-shadow:inset 2px 2px #fff,inset -3px -3px #888;cursor:pointer;text-decoration:none}
@@ -121,6 +127,7 @@ h1{margin:0;font-size:clamp(42px,7vw,86px);line-height:.95;letter-spacing:-3px}
 .dot{display:inline-block;width:8px;height:8px;background:var(--blue);margin-right:6px}
 
 @media(max-width:860px){
+  .logo-stage{max-width:320px;justify-self:center}
   .hero,.demo-grid,.safe-grid,.code2,.steps{grid-template-columns:1fr}
   .stats{grid-template-columns:1fr 1fr}
   .statusbar{grid-template-columns:1fr}
