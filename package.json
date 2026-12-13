@@ -1,0 +1,23 @@
+{
+  "name": "pharos-voucher-sponsor",
+  "version": "0.1.0",
+  "description": "Signed-voucher gas sponsorship for Pharos Atlantic: instant onboarding with a hard on-chain spend ceiling",
+  "type": "module",
+  "license": "Apache-2.0",
+  "engines": { "node": ">=18.18.0" },
+  "main": "sdk/index.js",
+  "exports": { ".": "./sdk/index.js", "./issuer": "./issuer/issuer.js" },
+  "scripts": {
+    "test": "forge test && node --test test-js/*.test.js",
+    "test:contracts": "forge test",
+    "test:js": "node --test test-js/*.test.js",
+    "deploy": "node scripts/deploy.mjs",
+    "issuer": "node issuer/server.js",
+    "keeper:advance": "node scripts/keeper.mjs advance",
+    "status": "node scripts/status.mjs",
+    "verify:preflight": "node scripts/verify-preflight.mjs",
+    "verify:onchain": "node scripts/verify-onchain.mjs",
+    "verify:sponsored": "node scripts/verify-sponsored.mjs"
+  },
+  "dependencies": { "ethers": "6.17.0" }
+}
